@@ -1,0 +1,2939 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neer Sterling — Handcrafted 925 Sterling Silver Jewellery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg-body: #ffffff;
+      --bg-dim: #f5f5f5;
+      --bg-light-dim: #fafafa;
+      --bg-footer: #fdeeec;
+      --bg-announcement: #023635;
+      --text-announcement: #ffffff;
+      --text-primary: #212326;
+      --text-muted: #666a70;
+      --border-subtle: #e8e6e3;
+      --border-dark: #212326;
+      --btn-primary: #212326;
+      --btn-primary-hover: #111111;
+      --btn-text: #ffffff;
+      --accent-coral: #ff6d6d;
+      --accent-silver: #a89f91;
+      --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --radius: 0px;
+      --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1380px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 15px;
+      color: var(--text-primary);
+      background: var(--bg-body);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      line-height: 1.45;
+      letter-spacing: 0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 1. Announcement Bar */
+    .announcement-bar {
+      background: var(--bg-announcement);
+      color: var(--text-announcement);
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 9px 16px;
+      position: relative;
+      z-index: 60;
+    }
+
+    .announcement-text {
+      transition: opacity 0.4s ease;
+    }
+
+    /* 2. Transparent -> Fixed Scrolled Header */
+    .site-header {
+      position: fixed;
+      top: calc(var(--ann-h, 33px) + 10px);
+      left: 18px;
+      right: 18px;
+      z-index: 50;
+      background: rgba(2, 54, 53, 0.34);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 50px;
+      transition: top 0.25s ease, background 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .site-header.scrolled {
+      top: 10px !important;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 20px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      height: 53px;
+      width: auto;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      transition: filter 0.3s ease;
+    }
+
+    .site-header.scrolled .brand-logo img {
+      filter: none;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #ffffff;
+      transition: color 0.3s ease;
+    }
+
+    .site-header.scrolled .brand-wordmark {
+      color: var(--text-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      position: relative;
+      padding: 6px 0;
+      white-space: nowrap;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background: #ffffff;
+      transition: width var(--transition), background 0.3s ease;
+    }
+
+    .site-header.scrolled .nav-links a::after {
+      background: var(--text-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .icon-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      transition: transform 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .badge-count {
+      position: absolute;
+      top: 2px;
+      right: 0;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--accent-coral);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* 3. Hero Banner Carousel */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      background: #0f2422;
+      overflow: hidden;
+    }
+
+    .hero-slide {
+      display: none;
+      position: relative;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .hero-slide.active {
+      display: block;
+      animation: fadeIn 0.65s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0.4;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .hero-slide img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .hero-banner-cta {
+      position: absolute;
+      bottom: 42px;
+      right: 6%;
+      z-index: 4;
+      background: rgba(255, 255, 255, 0.94);
+      color: #161719;
+      padding: 12px 26px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      transition: all var(--transition);
+    }
+
+    .hero-banner-cta:hover {
+      background: #161719;
+      color: #ffffff;
+      border-color: #161719;
+    }
+
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.82);
+      color: #161719;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: background 0.25s ease;
+    }
+
+    .hero-arrow:hover {
+      background: #ffffff;
+    }
+
+    .hero-arrow.prev {
+      left: 16px;
+    }
+
+    .hero-arrow.next {
+      right: 16px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--btn-primary);
+      color: var(--btn-text);
+      padding: 15px 34px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      transition: background var(--transition), transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--btn-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 30px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-dark);
+      color: var(--text-primary);
+      border-radius: var(--radius);
+      transition: all var(--transition);
+    }
+
+    .btn-outline:hover {
+      background: var(--text-primary);
+      color: #fff;
+    }
+
+    .hero-dots {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 5;
+    }
+
+    .hero-dot {
+      width: 26px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.45);
+      transition: background 0.3s ease, width 0.3s ease;
+    }
+
+    .hero-dot.active {
+      background: #ffffff;
+      width: 42px;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-body);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding-top: 22px;
+      padding-bottom: 22px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-primary);
+      padding: 12px 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.3s ease, color 0.3s ease, border-radius 0.3s ease, border-color 0.3s ease;
+    }
+
+    .trust-item:hover,
+    .trust-item:active,
+    .trust-item.is-active {
+      background: #023635;
+      color: #ffffff;
+      border-color: #023635;
+      border-radius: 12px;
+    }
+
+    .trust-item span.sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+    }
+
+    .trust-item:hover span.sub,
+    .trust-item:active span.sub,
+    .trust-item.is-active span.sub {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Section Headers */
+    .section {
+      padding: 68px 0;
+    }
+
+    .section-sm {
+      padding: 48px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+    }
+
+    /* 4. Shop By Category */
+    /* 4. Shop By Category (Royal Jharokha Arch Design) */
+    .category-section {
+      background: linear-gradient(180deg, #fdfaf5 0%, #ffffff 100%);
+    }
+
+    .category-section .section-title {
+      color: #5b1b2b;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+    }
+
+    .category-card {
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform var(--transition);
+    }
+
+    .category-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .category-arch-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 10 / 12;
+      filter: drop-shadow(0 8px 18px rgba(92, 65, 24, 0.08));
+    }
+
+    .category-img-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #efe6d5;
+      clip-path: url(#jharokhaClip);
+      -webkit-clip-path: url(#jharokhaClip);
+    }
+
+    .category-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .category-card:hover .category-img-wrap img {
+      transform: scale(1.07);
+    }
+
+    .arch-frame-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .category-plaque {
+      position: relative;
+      z-index: 3;
+      width: 90%;
+      margin-top: -26px;
+      padding: 10px 10px 9px;
+      background: linear-gradient(180deg, #fffdf9 0%, #f5ebd7 100%);
+      border: 1.5px solid #c7a055;
+      border-radius: 24px;
+      box-shadow:
+        0 6px 16px rgba(92, 65, 24, 0.14),
+        inset 0 0 0 2px #fffdf9,
+        inset 0 0 0 3px rgba(199, 160, 85, 0.42);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .category-card:hover .category-plaque {
+      border-color: #a67c32;
+      box-shadow:
+        0 10px 22px rgba(92, 65, 24, 0.2),
+        inset 0 0 0 2px #fffdf9,
+        inset 0 0 0 3px rgba(199, 160, 85, 0.65);
+    }
+
+    .plaque-crown {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 14px;
+      background: #fffdf9;
+      border-radius: 10px 10px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .category-name {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: #5b1b2b;
+      letter-spacing: 0.01em;
+    }
+
+    .category-count {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #745c44;
+      margin-top: 3px;
+    }
+
+    /* 5. Shop By Budget (Rubans Signature) */
+    .budget-section {
+      background: var(--bg-light-dim);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .budget-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .budget-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #1c1d20;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid var(--border-subtle);
+      padding: 34px 20px;
+      text-align: center;
+      color: #ffffff;
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+    }
+
+    .budget-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(17, 18, 20, 0.44) 0%, rgba(17, 18, 20, 0.76) 100%);
+      transition: background var(--transition);
+      z-index: 1;
+    }
+
+    .budget-card>* {
+      position: relative;
+      z-index: 2;
+    }
+
+    .budget-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.14);
+    }
+
+    .budget-card:hover::before {
+      background: linear-gradient(180deg, rgba(17, 18, 20, 0.34) 0%, rgba(17, 18, 20, 0.68) 100%);
+    }
+
+    .budget-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 8px;
+    }
+
+    .budget-amount {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .budget-cta {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* 6. Product Catalog & Filters */
+    .catalog-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-tab {
+      padding: 8px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-subtle);
+      background: #fff;
+      transition: all 0.25s ease;
+    }
+
+    .filter-tab:hover,
+    .filter-tab.active {
+      background: var(--text-primary);
+      color: #fff;
+      border-color: var(--text-primary);
+    }
+
+    .sort-select {
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      border: 1px solid var(--border-subtle);
+      background: #fff;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px 20px;
+    }
+
+    .product-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: var(--bg-dim);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .product-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-media img.hover-img {
+      opacity: 0;
+    }
+
+    .product-card:hover .product-media img.hover-img {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+
+    .product-card:hover .product-media img.primary-img {
+      transform: scale(1.04);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text-primary);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+    }
+
+    .product-badge.sale {
+      background: var(--accent-coral);
+      color: #fff;
+    }
+
+    .wishlist-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .wishlist-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .wishlist-btn.active svg {
+      fill: var(--accent-coral);
+      stroke: var(--accent-coral);
+    }
+
+    .quick-actions-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(33, 35, 38, 0.92);
+      color: #fff;
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .quick-actions-bar {
+      transform: translateY(0);
+    }
+
+    .quick-actions-bar button {
+      padding: 11px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: background 0.2s ease;
+    }
+
+    .quick-actions-bar button:first-child {
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .quick-actions-bar button:hover {
+      background: #000;
+    }
+
+    .product-type {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .product-title {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.4;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .product-title:hover {
+      text-decoration: underline;
+    }
+
+    .product-price-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .price-compare {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    /* 7. Shop The Look */
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+      background: #023635;
+      border: 1px solid #023635;
+      color: #ffffff;
+    }
+
+    .lookbook-details .section-eyebrow,
+    .lookbook-details .section-title,
+    .lookbook-details>p {
+      color: #ffffff !important;
+    }
+
+    .lookbook-details .btn-primary {
+      background: #c7a055;
+      color: #023635;
+    }
+
+    .lookbook-details .btn-primary:hover {
+      background: #d8b56c;
+    }
+
+    .lookbook-media {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+    }
+
+    .lookbook-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .lookbook-details {
+      padding: 36px 42px 36px 0;
+    }
+
+    .lookbook-items {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 24px 0 28px;
+    }
+
+    .lookbook-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px;
+      background: #fff;
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .lookbook-item img {
+      width: 68px;
+      height: 82px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .lookbook-item-info {
+      flex: 1;
+    }
+
+    .lookbook-item-info h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .lookbook-item-info p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* 8. Shop By Style (3x2 Editorial Banner Cards) */
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px 22px;
+    }
+
+    .style-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .style-banner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #1c1917;
+    }
+
+    .style-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .style-card:hover .style-banner img {
+      transform: scale(1.06);
+    }
+
+    .style-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(17, 15, 14, 0.78) 0%, rgba(17, 15, 14, 0.38) 55%, rgba(17, 15, 14, 0.12) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px 26px;
+      color: #fff;
+    }
+
+    .style-overlay span.tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 4px;
+    }
+
+    .style-overlay h3 {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .style-pill-btn {
+      margin-top: 14px;
+      padding: 9px 22px;
+      border: 1px solid #212326;
+      background: #ffffff;
+      color: #212326;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+
+    .style-card:hover .style-pill-btn {
+      background: #212326;
+      color: #ffffff;
+    }
+
+    /* Heritage Story Full-Width Banner */
+    .heritage-banner {
+      width: 100%;
+      background: linear-gradient(120deg, #012827 0%, #023635 55%, #034543 100%);
+      border-bottom: 1px solid rgba(230, 201, 139, 0.22);
+      margin-top: 24px;
+      overflow: hidden;
+    }
+    .heritage-banner-grid {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      align-items: center;
+      min-height: 380px;
+    }
+    .heritage-banner-media {
+      position: relative;
+      height: 400px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .heritage-banner-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 88%, transparent 100%);
+    }
+    .heritage-banner-content {
+      padding: 40px 48px;
+      text-align: center;
+      color: #ffffff;
+    }
+    .heritage-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #e6c98b;
+      margin-bottom: 12px;
+    }
+    .heritage-eyebrow::before,
+    .heritage-eyebrow::after {
+      content: '';
+      width: 34px;
+      height: 1px;
+      background: rgba(230, 201, 139, 0.55);
+    }
+    .heritage-title {
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 3.8vw, 52px);
+      font-weight: 500;
+      line-height: 1.06;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+    .heritage-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 420px;
+      margin: 0 auto 18px;
+    }
+    .heritage-story-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #c7a055;
+      color: #023635;
+      padding: 11px 24px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .heritage-story-btn:hover {
+      background: #d8b56c;
+      transform: translateY(-1px);
+    }
+
+    /* 9. Footer (#023635 Deep Emerald Luxury) */
+    .site-footer {
+      background: #023635;
+      color: #ffffff;
+      padding: 64px 0 32px;
+      margin-top: 32px;
+    }
+
+    .site-footer .brand-wordmark {
+      color: #ffffff;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 40px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .footer-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #e6c98b;
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 16.5px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+      color: #ffffff;
+    }
+
+    .newsletter-form {
+      display: flex;
+      margin-top: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: #fff;
+      border-radius: 50px;
+      padding: 3px;
+      overflow: hidden;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      border: none;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      color: #161719;
+      background: transparent;
+      outline: none;
+    }
+
+    .newsletter-form button {
+      background: #c7a055;
+      color: #023635;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: background 0.25s ease;
+    }
+
+    .newsletter-form button:hover {
+      background: #d8b56c;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 16.5px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* Drawers & Modals */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 420px;
+      height: 100vh;
+      background: #fff;
+      z-index: 100;
+      transform: translateX(100%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-header h3 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cart-item img {
+      width: 76px;
+      height: 92px;
+      object-fit: cover;
+      background: var(--bg-dim);
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-subtle);
+      margin-top: 8px;
+    }
+
+    .qty-box button {
+      width: 28px;
+      height: 28px;
+      font-weight: 700;
+    }
+
+    .qty-box span {
+      padding: 0 10px;
+      font-size: 13px;
+    }
+
+    .drawer-footer {
+      padding: 20px 24px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-light-dim);
+    }
+
+    /* Search Overlay */
+    .search-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      z-index: 100;
+      padding: 28px 24px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12);
+      transform: translateY(-100%);
+      transition: transform 0.35s ease;
+    }
+
+    .search-overlay.open {
+      transform: translateY(0);
+    }
+
+    .search-input-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      border-bottom: 2px solid var(--text-primary);
+      padding-bottom: 10px;
+      gap: 12px;
+    }
+
+    .search-input-wrap input {
+      flex: 1;
+      border: none;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      outline: none;
+    }
+
+    /* Quick View Modal */
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -46%) scale(0.96);
+      width: 92%;
+      max-width: 860px;
+      background: #fff;
+      z-index: 105;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+
+    .modal.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .modal-media {
+      background: var(--bg-dim);
+      aspect-ratio: 4 / 5;
+    }
+
+    .modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-body {
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111;
+      color: #fff;
+      padding: 12px 24px;
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Mobile Nav Drawer */
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 86%;
+      max-width: 340px;
+      height: 100vh;
+      background: #fff;
+      z-index: 100;
+      transform: translateX(-100%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-nav-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 4px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-content {
+        padding: 48px 5%;
+      }
+
+      .lookbook-details {
+        padding: 28px 28px 28px 0;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .site-header,
+      .site-header.scrolled {
+        position: sticky;
+        top: 0 !important;
+        left: 0;
+        right: 0;
+        border-radius: 0;
+        background: #ffffff;
+        color: var(--text-primary);
+        border: none;
+        border-bottom: 1px solid var(--border-subtle);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      }
+
+      .site-header .brand-logo img {
+        filter: none;
+      }
+
+      .site-header .brand-wordmark {
+        color: var(--text-primary);
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .section-sm {
+        padding: 38px 0;
+      }
+
+      .section-header {
+        margin-bottom: 26px;
+      }
+
+      .hero-section,
+      .hero-slide {
+        min-height: auto;
+      }
+
+      .hero-banner-cta {
+        bottom: 12px;
+        right: 12px;
+        padding: 7px 14px;
+        font-size: 9.5px;
+        letter-spacing: 0.1em;
+      }
+
+      .hero-arrow {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+      }
+
+      .hero-dots {
+        bottom: 8px;
+        gap: 6px;
+      }
+
+      .hero-dot {
+        width: 16px;
+        height: 2.5px;
+      }
+
+      .hero-dot.active {
+        width: 28px;
+      }
+
+      .lookbook-details>p,
+      .modal-body p,
+      .site-footer p {
+        text-align: justify;
+        text-justify: inter-word;
+      }
+
+      .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding-top: 26px;
+        padding-bottom: 26px;
+      }
+
+      .trust-item {
+        justify-content: flex-start;
+        align-items: flex-start;
+        font-size: 11px;
+        line-height: 1.35;
+        gap: 10px;
+        padding: 14px 12px;
+        background: #023635;
+        color: #ffffff;
+        border: 1px solid #023635;
+        border-radius: 10px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: background 0.3s ease, color 0.3s ease, border-radius 0.3s ease, border-color 0.3s ease;
+      }
+
+      .trust-item:hover,
+      .trust-item:active,
+      .trust-item.is-active {
+        background: #441116;
+        color: #ffffff;
+        border-color: #441116;
+        border-radius: 12px;
+      }
+
+      .trust-item:hover span.sub,
+      .trust-item:active span.sub,
+      .trust-item.is-active span.sub {
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .trust-item svg {
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .trust-item span.sub {
+        margin-top: 3px;
+        font-size: 10.5px;
+        line-height: 1.35;
+        color: rgba(255, 255, 255, 0.82);
+      }
+
+      .budget-grid,
+      .style-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px 12px;
+      }
+
+      .quick-actions-bar {
+        transform: translateY(0);
+        background: rgba(33, 35, 38, 0.86);
+      }
+
+      .quick-actions-bar button {
+        padding: 9px 6px;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+      }
+
+      .catalog-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        padding-bottom: 14px;
+      }
+
+      .filter-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .filter-tab {
+        padding: 8px 13px;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+      }
+
+      .sort-select {
+        width: 100%;
+        padding: 10px 12px;
+        font-size: 12px;
+      }
+
+      .lookbook-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .lookbook-media {
+        aspect-ratio: 4 / 3.5;
+      }
+
+      .lookbook-details {
+        padding: 26px 20px;
+        text-align: center;
+      }
+
+      .lookbook-details p {
+        font-size: 13.5px !important;
+        line-height: 1.6 !important;
+      }
+
+      .lookbook-item {
+        text-align: left;
+      }
+
+      .modal {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      .modal-media {
+        aspect-ratio: 4 / 3;
+      }
+
+      .modal-body {
+        padding: 24px 20px;
+      }
+
+      #qvTitle {
+        font-size: 22px !important;
+        margin-bottom: 10px !important;
+      }
+
+      #qvPrice {
+        font-size: 18px !important;
+        margin-bottom: 12px !important;
+      }
+
+      .search-input-wrap input {
+        font-size: 18px;
+      }
+
+      .heritage-banner-grid {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .heritage-banner-media {
+        height: auto;
+        aspect-ratio: 4 / 3;
+        padding: 0;
+      }
+      .heritage-banner-media img {
+        -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+        mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
+      }
+      .heritage-banner-content {
+        padding: 24px 20px 34px;
+      }
+      .heritage-subtitle {
+        font-size: 16px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .announcement-bar {
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        line-height: 1.4;
+        padding: 8px 12px;
+      }
+
+      .header-inner {
+        height: 58px;
+        gap: 6px;
+      }
+
+      .brand-logo {
+        gap: 6px;
+        min-width: 0;
+        flex: 1;
+      }
+
+      .brand-logo img {
+        height: 22px;
+        flex-shrink: 0;
+      }
+
+      .brand-wordmark {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
+
+      .header-actions {
+        gap: 4px;
+        flex-shrink: 0;
+      }
+
+      .icon-btn {
+        width: 30px;
+        height: 30px;
+      }
+
+      .badge-count {
+        top: 0;
+        right: -2px;
+        min-width: 15px;
+        height: 15px;
+        font-size: 9px;
+      }
+
+      .section {
+        padding: 38px 0;
+      }
+
+      .section-sm {
+        padding: 32px 0;
+      }
+
+      .section-eyebrow {
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        margin-bottom: 6px;
+      }
+
+      .section-title {
+        font-size: 25px;
+        line-height: 1.18;
+      }
+
+      .hero-banner-cta {
+        display: inline-block;
+        bottom: 22px;
+        right: 12px;
+        padding: 6px 12px;
+        font-size: 9px;
+        letter-spacing: 0.08em;
+      }
+
+      .hero-arrow {
+        width: 26px;
+        height: 26px;
+        font-size: 12px;
+      }
+
+      .btn-primary,
+      .btn-outline {
+        padding: 12px 22px;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px 14px;
+      }
+
+      .category-plaque {
+        width: 92%;
+        margin-top: -22px;
+        padding: 9px 8px 8px;
+      }
+
+      .category-name {
+        font-size: 17px;
+      }
+
+      .category-count {
+        font-size: 8.5px;
+        letter-spacing: 0.14em;
+      }
+
+      .trust-grid {
+        gap: 10px;
+        padding-top: 24px;
+        padding-bottom: 24px;
+      }
+
+      .trust-item {
+        padding: 12px 10px;
+        font-size: 10.5px;
+        gap: 8px;
+      }
+
+      .trust-item span.sub {
+        font-size: 10px;
+      }
+
+      .budget-card {
+        min-height: 175px;
+        padding: 20px 12px;
+      }
+
+      .budget-label {
+        font-size: 10px;
+        letter-spacing: 0.14em;
+      }
+
+      .budget-amount {
+        font-size: 21px;
+        margin-bottom: 10px;
+      }
+
+      .filter-tabs {
+        gap: 6px;
+      }
+
+      .filter-tab {
+        padding: 7px 11px;
+        font-size: 10.5px;
+        letter-spacing: 0.04em;
+      }
+
+      .product-title {
+        font-size: 13px;
+        line-height: 1.35;
+      }
+
+      .product-price-row {
+        font-size: 13.5px;
+      }
+
+      .lookbook-item {
+        gap: 12px;
+        padding: 10px;
+      }
+
+      .lookbook-item img {
+        width: 56px;
+        height: 68px;
+      }
+
+      .lookbook-item-info h4 {
+        font-size: 12.5px;
+      }
+
+      .style-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .style-overlay {
+        padding: 18px 20px;
+      }
+
+      .style-overlay h3 {
+        font-size: 24px;
+      }
+
+      .style-overlay span.tag {
+        font-size: 10px;
+      }
+
+      .site-footer {
+        padding: 40px 0 24px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+        padding-bottom: 26px;
+        text-align: left;
+      }
+
+      .footer-brand-col {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-logo-badge {
+        width: 76px !important;
+        height: 76px !important;
+        padding: 11px !important;
+        margin: 0 0 12px 0 !important;
+      }
+
+      .site-footer p {
+        font-size: 14.5px !important;
+        max-width: 100% !important;
+        text-align: left !important;
+      }
+
+      .footer-title {
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+
+      .footer-links {
+        font-size: 14.5px;
+        gap: 8px;
+      }
+
+      .newsletter-form input {
+        min-width: 0;
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+
+      .newsletter-form button {
+        padding: 10px 18px;
+        flex-shrink: 0;
+      }
+
+      .footer-bottom {
+        font-size: 12.5px;
+        padding-top: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <span class="announcement-text" id="announcementText">
+      COMPLIMENTARY INSURED SHIPPING ON ORDERS ABOVE ₹2,999 · CERTIFIED 925 STERLING SILVER
+    </span>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <a href="#" class="brand-logo">
+        <img src="https://cdn.shopify.com/s/files/1/0852/5846/9612/files/SILVER-LOGO.svg?v=1791451677"
+          alt="Neer Sterling" onerror="this.style.display='none'" />
+        <span class="brand-wordmark">NEER STERLING</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#catalog" onclick="applyCategory('All')">New Arrivals</a></li>
+          <li><a href="#catalog" onclick="applyCategory('Earrings')">Earrings</a></li>
+          <li><a href="#catalog" onclick="applyCategory('Necklaces')">Necklaces</a></li>
+          <li><a href="#catalog" onclick="applyCategory('Rings')">Rings</a></li>
+          <li><a href="#catalog" onclick="applyCategory('Accessories')">Watches &amp; Chains</a></li>
+          <li><a href="#catalog" onclick="applyCategory('Bhakti')">Bhakti</a></li>
+          <li><a href="#catalog" onclick="applyCategory('Gifting')">Gifting</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="openSearchBtn" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="16.5" y1="16.5" x2="21" y2="21" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="wishlistHeaderBtn" aria-label="Wishlist"
+          onclick="showToast('Wishlist items are highlighted across the catalog')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+        <button class="icon-btn" id="openCartBtn" aria-label="Shopping Bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="badge-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-slide active" onclick="jumpToCategory('All')">
+      <img src="images/hero-1.jpg" alt="Heirloom Silver, Sculpted for Today — Neer Sterling" />
+      <span class="hero-banner-cta">Shop Collection →</span>
+    </div>
+
+    <div class="hero-slide" onclick="jumpToCategory('Accessories')">
+      <img src="images/hero-2.jpg" alt="Timeless Silver Bracelet Watches — Neer Sterling" />
+      <span class="hero-banner-cta">Shop Watches →</span>
+    </div>
+
+    <div class="hero-slide" onclick="jumpToCategory('Necklaces')">
+      <img src="images/hero-3.jpg" alt="Turquoise, Garnet &amp; Pure Silver — Neer Sterling" />
+      <span class="hero-banner-cta">Shop Necklaces →</span>
+    </div>
+
+    <button class="hero-arrow prev" onclick="event.stopPropagation(); goToSlide((currentSlide + 2) % 3)"
+      aria-label="Previous Slide">‹</button>
+    <button class="hero-arrow next" onclick="event.stopPropagation(); goToSlide((currentSlide + 1) % 3)"
+      aria-label="Next Slide">›</button>
+
+    <div class="hero-dots" id="heroDots">
+      <button class="hero-dot active" onclick="event.stopPropagation(); goToSlide(0)" aria-label="Slide 1"></button>
+      <button class="hero-dot" onclick="event.stopPropagation(); goToSlide(1)" aria-label="Slide 2"></button>
+      <button class="hero-dot" onclick="event.stopPropagation(); goToSlide(2)" aria-label="Slide 3"></button>
+    </div>
+  </section>
+
+  <!-- Trust Strip -->
+  <div class="trust-strip">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        <div>925 Hallmarked <span class="sub">100% Authentic Sterling Silver</span></div>
+      </div>
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+          <line x1="9" y1="9" x2="9.01" y2="9" />
+          <line x1="15" y1="9" x2="15.01" y2="9" />
+        </svg>
+        <div>Skin-Safe Craft <span class="sub">Nickel &amp; Lead Free Finish</span></div>
+      </div>
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <rect x="1" y="3" width="15" height="13" />
+          <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+          <circle cx="5.5" cy="18.5" r="2.5" />
+          <circle cx="18.5" cy="18.5" r="2.5" />
+        </svg>
+        <div>Insured Delivery <span class="sub">Free Shipping Above ₹2,999</span></div>
+      </div>
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <polyline points="20 12 20 22 4 22 4 12" />
+          <rect x="2" y="7" width="20" height="5" />
+          <line x1="12" y1="22" x2="12" y2="7" />
+        </svg>
+        <div>Luxury Packaging <span class="sub">Signature Gift Box Included</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared SVG ClipPath for Royal Jharokha Arch -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+    <defs>
+      <clipPath id="jharokhaClip" clipPathUnits="objectBoundingBox">
+        <path
+          d="M 0.02,0.98 L 0.02,0.34 C 0.02,0.22 0.12,0.16 0.25,0.12 C 0.37,0.08 0.45,0.04 0.50,0.01 C 0.55,0.04 0.63,0.08 0.75,0.12 C 0.88,0.16 0.98,0.22 0.98,0.34 L 0.98,0.98 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- Shop By Category -->
+  <section class="section category-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Curated Departments</span>
+        <h2 class="section-title">Explore Our Collections</h2>
+      </div>
+      <div class="category-grid">
+        <div class="category-card" onclick="jumpToCategory('Earrings')">
+          <div class="category-arch-wrap">
+            <div class="category-img-wrap">
+              <img
+                src="https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Silver-Long-Chain-Tassel-Dangle-Earrings-for-Women-_-Minimal-Stylish-2.webp?v=1795697389"
+                alt="Earrings" />
+            </div>
+            <svg class="arch-frame-svg" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                d="M 2,118 L 2,40.8 C 2,26.4 12,19.2 25,14.4 C 37,9.6 45,4.8 50,1.2 C 55,4.8 63,9.6 75,14.4 C 88,19.2 98,26.4 98,40.8 L 98,118 Z"
+                fill="none" stroke="#c7a055" stroke-width="1.8" />
+              <path
+                d="M 5,115 L 5,42 C 5,29 14,22 26,17.5 C 37,13 45,8.5 50,5 C 55,8.5 63,13 74,17.5 C 86,22 95,29 95,42 L 95,115 Z"
+                fill="none" stroke="rgba(199,160,85,0.45)" stroke-width="0.8" />
+            </svg>
+          </div>
+          <div class="category-plaque">
+            <span class="plaque-crown"><svg width="14" height="10" viewBox="0 0 24 16" fill="#c7a055">
+                <path d="M2 14L4 4l5 5 3-7 3 7 5-5 2 10H2z" />
+              </svg></span>
+            <div class="category-name">Earrings</div>
+            <div class="category-count">27+ Designs</div>
+          </div>
+        </div>
+
+        <div class="category-card" onclick="jumpToCategory('Necklaces')">
+          <div class="category-arch-wrap">
+            <div class="category-img-wrap">
+              <img
+                src="https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Silver-Elegant-Round-Pearl-Pendant-Chain-Necklace-4.webp?v=1790668609"
+                alt="Necklaces" />
+            </div>
+            <svg class="arch-frame-svg" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                d="M 2,118 L 2,40.8 C 2,26.4 12,19.2 25,14.4 C 37,9.6 45,4.8 50,1.2 C 55,4.8 63,9.6 75,14.4 C 88,19.2 98,26.4 98,40.8 L 98,118 Z"
+                fill="none" stroke="#c7a055" stroke-width="1.8" />
+              <path
+                d="M 5,115 L 5,42 C 5,29 14,22 26,17.5 C 37,13 45,8.5 50,5 C 55,8.5 63,13 74,17.5 C 86,22 95,29 95,42 L 95,115 Z"
+                fill="none" stroke="rgba(199,160,85,0.45)" stroke-width="0.8" />
+            </svg>
+          </div>
+          <div class="category-plaque">
+            <span class="plaque-crown"><svg width="14" height="10" viewBox="0 0 24 16" fill="#c7a055">
+                <path d="M2 14L4 4l5 5 3-7 3 7 5-5 2 10H2z" />
+              </svg></span>
+            <div class="category-name">Necklaces</div>
+            <div class="category-count">12+ Designs</div>
+          </div>
+        </div>
+
+        <div class="category-card" onclick="jumpToCategory('Rings')">
+          <div class="category-arch-wrap">
+            <div class="category-img-wrap">
+              <img
+                src="https://cdn.shopify.com/s/files/1/0852/5846/9612/files/WhatsApp-Image-2026-09-21-at-1.33.35-PM.jpg?v=1790668654"
+                alt="Rings" />
+            </div>
+            <svg class="arch-frame-svg" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                d="M 2,118 L 2,40.8 C 2,26.4 12,19.2 25,14.4 C 37,9.6 45,4.8 50,1.2 C 55,4.8 63,9.6 75,14.4 C 88,19.2 98,26.4 98,40.8 L 98,118 Z"
+                fill="none" stroke="#c7a055" stroke-width="1.8" />
+              <path
+                d="M 5,115 L 5,42 C 5,29 14,22 26,17.5 C 37,13 45,8.5 50,5 C 55,8.5 63,13 74,17.5 C 86,22 95,29 95,42 L 95,115 Z"
+                fill="none" stroke="rgba(199,160,85,0.45)" stroke-width="0.8" />
+            </svg>
+          </div>
+          <div class="category-plaque">
+            <span class="plaque-crown"><svg width="14" height="10" viewBox="0 0 24 16" fill="#c7a055">
+                <path d="M2 14L4 4l5 5 3-7 3 7 5-5 2 10H2z" />
+              </svg></span>
+            <div class="category-name">Rings</div>
+            <div class="category-count">14+ Designs</div>
+          </div>
+        </div>
+
+        <div class="category-card" onclick="jumpToCategory('Accessories')">
+          <div class="category-arch-wrap">
+            <div class="category-img-wrap">
+              <img
+                src="https://cdn.shopify.com/s/files/1/0852/5846/9612/files/WhatsApp-Image-2026-09-29-at-3.36.57-PM-1.jpg?v=1791808688"
+                alt="Bracelet Watches" />
+            </div>
+            <svg class="arch-frame-svg" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                d="M 2,118 L 2,40.8 C 2,26.4 12,19.2 25,14.4 C 37,9.6 45,4.8 50,1.2 C 55,4.8 63,9.6 75,14.4 C 88,19.2 98,26.4 98,40.8 L 98,118 Z"
+                fill="none" stroke="#c7a055" stroke-width="1.8" />
+              <path
+                d="M 5,115 L 5,42 C 5,29 14,22 26,17.5 C 37,13 45,8.5 50,5 C 55,8.5 63,13 74,17.5 C 86,22 95,29 95,42 L 95,115 Z"
+                fill="none" stroke="rgba(199,160,85,0.45)" stroke-width="0.8" />
+            </svg>
+          </div>
+          <div class="category-plaque">
+            <span class="plaque-crown"><svg width="14" height="10" viewBox="0 0 24 16" fill="#c7a055">
+                <path d="M2 14L4 4l5 5 3-7 3 7 5-5 2 10H2z" />
+              </svg></span>
+            <div class="category-name">Watches</div>
+            <div class="category-count">Marcasite Edit</div>
+          </div>
+        </div>
+
+        <div class="category-card" onclick="jumpToCategory('Spectacle Chains')">
+          <div class="category-arch-wrap">
+            <div class="category-img-wrap">
+              <img
+                src="https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Scarlet-Aura-925-Silver-Spectacle-Chain-with-Red-Beads-3.webp?v=1790668591"
+                alt="Spectacle Chains" />
+            </div>
+            <svg class="arch-frame-svg" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                d="M 2,118 L 2,40.8 C 2,26.4 12,19.2 25,14.4 C 37,9.6 45,4.8 50,1.2 C 55,4.8 63,9.6 75,14.4 C 88,19.2 98,26.4 98,40.8 L 98,118 Z"
+                fill="none" stroke="#c7a055" stroke-width="1.8" />
+              <path
+                d="M 5,115 L 5,42 C 5,29 14,22 26,17.5 C 37,13 45,8.5 50,5 C 55,8.5 63,13 74,17.5 C 86,22 95,29 95,42 L 95,115 Z"
+                fill="none" stroke="rgba(199,160,85,0.45)" stroke-width="0.8" />
+            </svg>
+          </div>
+          <div class="category-plaque">
+            <span class="plaque-crown"><svg width="14" height="10" viewBox="0 0 24 16" fill="#c7a055">
+                <path d="M2 14L4 4l5 5 3-7 3 7 5-5 2 10H2z" />
+              </svg></span>
+            <div class="category-name">Eyewear</div>
+            <div class="category-count">7+ Designs</div>
+          </div>
+        </div>
+
+        <div class="category-card" onclick="jumpToCategory('Bhakti')">
+          <div class="category-arch-wrap">
+            <div class="category-img-wrap">
+              <img
+                src="https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Silver-Devotional-Pooja-Diya-2.webp?v=1790668610"
+                alt="Bhakti Collection" />
+            </div>
+            <svg class="arch-frame-svg" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                d="M 2,118 L 2,40.8 C 2,26.4 12,19.2 25,14.4 C 37,9.6 45,4.8 50,1.2 C 55,4.8 63,9.6 75,14.4 C 88,19.2 98,26.4 98,40.8 L 98,118 Z"
+                fill="none" stroke="#c7a055" stroke-width="1.8" />
+              <path
+                d="M 5,115 L 5,42 C 5,29 14,22 26,17.5 C 37,13 45,8.5 50,5 C 55,8.5 63,13 74,17.5 C 86,22 95,29 95,42 L 95,115 Z"
+                fill="none" stroke="rgba(199,160,85,0.45)" stroke-width="0.8" />
+            </svg>
+          </div>
+          <div class="category-plaque">
+            <span class="plaque-crown"><svg width="14" height="10" viewBox="0 0 24 16" fill="#c7a055">
+                <path d="M2 14L4 4l5 5 3-7 3 7 5-5 2 10H2z" />
+              </svg></span>
+            <div class="category-name">Bhakti</div>
+            <div class="category-count">Pooja Silver</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop By Style (6-Card Editorial Grid) -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Neer Sterling Edits</span>
+        <h2 class="section-title">Shop By Category</h2>
+      </div>
+      <div class="style-grid">
+        <div class="style-card" onclick="jumpToCategory('Earrings')">
+          <div class="style-banner">
+            <img src="images/cat-earrings.jpg" alt="Everyday Elegance Redefined — Earrings" />
+          </div>
+          <span class="style-pill-btn">Earrings</span>
+        </div>
+
+        <div class="style-card" onclick="jumpToCategory('Necklaces')">
+          <div class="style-banner">
+            <img src="images/cat-necklaces.jpg" alt="Oxidised For Festive Nights — Necklaces" />
+          </div>
+          <span class="style-pill-btn">Necklaces</span>
+        </div>
+
+        <div class="style-card" onclick="jumpToCategory('Rings')">
+          <div class="style-banner">
+            <img src="images/cat-rings.jpg" alt="Designs That Put You In Spotlight — Rings" />
+          </div>
+          <span class="style-pill-btn">Rings</span>
+        </div>
+
+        <div class="style-card" onclick="jumpToCategory('Accessories')">
+          <div class="style-banner">
+            <img src="images/cat-watches.jpg" alt="Heritage, Vintage, Marcasite Craft — Watches &amp; Keys" />
+          </div>
+          <span class="style-pill-btn">Watches &amp; Keys</span>
+        </div>
+
+        <div class="style-card" onclick="jumpToCategory('Spectacle Chains')">
+          <div class="style-banner">
+            <img src="images/cat-spectacles.jpg" alt="Styled In Trending Chains — Spectacle Chains" />
+          </div>
+          <span class="style-pill-btn">Spectacle Chains</span>
+        </div>
+
+        <div class="style-card" onclick="jumpToCategory('Gifting')">
+          <div class="style-banner">
+            <img src="images/cat-gifting.jpg" alt="Pure 925 Silver Gifting Royalty — Gifting" />
+          </div>
+          <span class="style-pill-btn">Gifting</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop By Budget -->
+  <section class="section-sm budget-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Thoughtful Pricing</span>
+        <h2 class="section-title">Shop By Budget</h2>
+      </div>
+      <div class="budget-grid">
+        <div class="budget-card" onclick="applyBudget(0, 2000)"
+          style="background-image:url('https://cdn.shopify.com/s/files/1/0852/5846/9612/files/WhatsApp-Image-2026-09-21-at-12.51.45-PM.jpg?v=1790668655');">
+          <div class="budget-label">Everyday Silver</div>
+          <div class="budget-amount">Under ₹2,000</div>
+          <span class="budget-cta">Explore Now</span>
+        </div>
+        <div class="budget-card" onclick="applyBudget(2000, 5000)"
+          style="background-image:url('https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Silver-Long-Chain-Tassel-Dangle-Earrings-for-Women-_-Minimal-Stylish-2.webp?v=1795697389');">
+          <div class="budget-label">Signature Picks</div>
+          <div class="budget-amount">₹2,000 – ₹5,000</div>
+          <span class="budget-cta">Explore Now</span>
+        </div>
+        <div class="budget-card" onclick="applyBudget(5000, 15000)"
+          style="background-image:url('https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Silver-Turquoise-Beaded-Necklace-with-Tribal-Pendant-2.webp?v=1790668607');">
+          <div class="budget-label">Festive &amp; Gifting</div>
+          <div class="budget-amount">₹5,000 – ₹15,000</div>
+          <span class="budget-cta">Explore Now</span>
+        </div>
+        <div class="budget-card" onclick="applyBudget(15000, 999999)"
+          style="background-image:url('https://cdn.shopify.com/s/files/1/0852/5846/9612/files/33a67ddf-91b9-47e2-83f8-f2ed0ea0578c.jpg?v=1791808689');">
+          <div class="budget-label">Heirloom Luxe</div>
+          <div class="budget-amount">₹15,000+</div>
+          <span class="budget-cta">Explore Now</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Handpicked For You / Interactive Catalog -->
+  <section class="section" id="catalog">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Handpicked For You</span>
+        <h2 class="section-title">Our Best Sellers &amp; New Arrivals</h2>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab active" data-cat="All">All</button>
+          <button class="filter-tab" data-cat="Earrings">Earrings</button>
+          <button class="filter-tab" data-cat="Necklaces">Necklaces</button>
+          <button class="filter-tab" data-cat="Rings">Rings</button>
+          <button class="filter-tab" data-cat="Accessories">Watches &amp; Keys</button>
+          <button class="filter-tab" data-cat="Spectacle Chains">Spectacle Chains</button>
+          <button class="filter-tab" data-cat="Bhakti">Bhakti</button>
+          <button class="filter-tab" data-cat="Gifting">Gifting</button>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button id="clearBudgetBtn" class="filter-tab" style="display:none;" onclick="clearBudget()">Clear Budget
+            ✕</button>
+          <select class="sort-select" id="sortSelect" onchange="renderProducts()">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- Shop The Look -->
+  <section class="section-sm" id="lookbook">
+    <div class="container">
+      <div class="lookbook-grid">
+        <div class="lookbook-media">
+          <img src="images/lookbook-bow.jpg" alt="The Silver Soirée Edit — Bow Charm Jewelry Set" />
+        </div>
+        <div class="lookbook-details">
+          <span class="section-eyebrow">Shop The Look</span>
+          <h2 class="section-title" style="margin-bottom:10px;">The Silver Soirée Edit</h2>
+          <p style="color:var(--text-muted); font-size:14.5px; line-height:1.6;">Pair luminous 925 sterling silver
+            pieces effortlessly—crafted to transition from sunlit brunches to candlelit celebrations.</p>
+
+          <div class="lookbook-items">
+            <div class="lookbook-item">
+              <img
+                src="https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Pure-Silver-Bow-Charm-4-Piece-Jewelry-Set-with-Necklace-Bracelet-Ring-Earrings-1.webp?v=1790668617"
+                alt="Bow Charm Set" />
+              <div class="lookbook-item-info">
+                <h4>Silver Bow Charm 4-Piece Set (A-99)</h4>
+                <p>₹14,500</p>
+              </div>
+              <button class="btn-outline" style="padding:9px 16px; font-size:11px;"
+                onclick="addToCartById(14)">Add</button>
+            </div>
+            <div class="lookbook-item">
+              <img
+                src="https://cdn.shopify.com/s/files/1/0852/5846/9612/files/WhatsApp-Image-2026-08-24-at-11.24.53-AM.jpg?v=1790668648"
+                alt="Pearl Drop Studs" />
+              <div class="lookbook-item-info">
+                <h4>Sterling Silver Pearl Drop Studs (A-249)</h4>
+                <p>₹2,650</p>
+              </div>
+              <button class="btn-outline" style="padding:9px 16px; font-size:11px;"
+                onclick="addToCartById(4)">Add</button>
+            </div>
+            <div class="lookbook-item">
+              <img
+                src="https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Ethnic-Silver-Gemstone-Open-Cuff-Bangle-Bracelet-for-Women-2_de6e0858-8e55-46b6-abfa-133e5499438f.webp?v=1790668632"
+                alt="Cuff Bangle" />
+              <div class="lookbook-item-info">
+                <h4>Ethnic Gemstone Open Cuff Bangle (A-145)</h4>
+                <p>₹9,990</p>
+              </div>
+              <button class="btn-outline" style="padding:9px 16px; font-size:11px;"
+                onclick="addToCartById(15)">Add</button>
+            </div>
+          </div>
+
+          <button class="btn-primary" onclick="addLookToCart()">Add Complete Look to Bag</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Heritage Story Banner (Full Width) -->
+  <section class="heritage-banner">
+    <div class="heritage-banner-grid">
+      <div class="heritage-banner-media">
+        <img src="images/heritage-product.jpg" alt="Silver by Neersterlings — Handcrafted Bow Silver Jewelry Set" />
+      </div>
+      <div class="heritage-banner-content">
+        <span class="heritage-eyebrow">Silver by Neersterlings</span>
+        <h2 class="heritage-title">Crafted for Generations</h2>
+        <p class="heritage-subtitle">A legacy of craftsmanship, passion, and enduring beauty since 1987.</p>
+        <div style="margin-bottom:16px;">
+          <svg width="28" height="18" viewBox="0 0 36 22" fill="none" stroke="#e6c98b" stroke-width="1.3"><path d="M18 2C14 8 14 15 18 20C22 15 22 8 18 2Z"/><path d="M18 20C11 17 7 11 9 5C13 8 16 14 18 20Z"/><path d="M18 20C25 17 29 11 27 5C23 8 20 14 18 20Z"/></svg>
+        </div>
+        <button class="heritage-story-btn" onclick="showToast('Silver by Neersterlings — Handcrafted Legacy Since 1987')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          Watch Our Story
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Blush Footer -->
+  <footer class="site-footer" style="margin-top:0;">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <div class="footer-logo-badge"
+              style="width:114px; height:114px; border-radius:50%; background:#ffffff; display:flex; align-items:center; justify-content:center; padding:18px; margin-bottom:14px; box-shadow:0 6px 18px rgba(0,0,0,0.22);">
+              <img src="images/footer-logo.png" alt="Silver by Neersterlings"
+                style="width:100%; height:100%; object-fit:contain; display:block;" />
+            </div>
+            <div class="brand-wordmark" style="font-size:20px; margin-bottom:14px;">NEER STERLING</div>
+            <p style="font-size:16.5px; line-height:1.65; color:rgba(255,255,255,0.85); max-width:340px;">
+              Certified 925 sterling silver jewellery &amp; heirloom silverware crafted with timeless Indian artistry
+              and contemporary grace.
+            </p>
+          </div>
+          <div>
+            <div class="footer-title">Collections</div>
+            <ul class="footer-links">
+              <li><a href="#catalog" onclick="applyCategory('Earrings')">Sterling Earrings</a></li>
+              <li><a href="#catalog" onclick="applyCategory('Necklaces')">Tribal &amp; Pearl Necklaces</a></li>
+              <li><a href="#catalog" onclick="applyCategory('Rings')">Oxidized Rings</a></li>
+              <li><a href="#catalog" onclick="applyCategory('Accessories')">Marcasite Watches</a></li>
+              <li><a href="#catalog" onclick="applyCategory('Bhakti')">Bhakti &amp; Pooja Silver</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-title">Care &amp; Contact</div>
+            <ul class="footer-links">
+              <li><a href="mailto:support@neersterling.com">support@neersterling.com</a></li>
+              <li><a href="#catalog">925 Purity &amp; Care Guide</a></li>
+              <li><a href="#catalog">Shipping &amp; Returns</a></li>
+              <li><a href="#catalog">Gifting &amp; Corporate Orders</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-title">Sign Up And Save</div>
+            <p style="font-size:16.5px; color:rgba(255,255,255,0.85);">Subscribe for private previews, festive drops,
+              and exclusive member offers.</p>
+            <form class="newsletter-form"
+              onsubmit="event.preventDefault(); showToast('Thank you for subscribing to Neer Sterling'); this.reset();">
+              <input type="email" placeholder="Enter your email" required />
+              <button type="submit">Join</button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Neer Sterling. All rights reserved.</span>
+          <span>925 Hallmarked Silver · Insured Pan-India Shipping</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Backdrop -->
+    <div class="backdrop" id="backdrop" onclick="closeAllOverlays()"></div>
+
+    <!-- Mobile Navigation Drawer -->
+    <aside class="mobile-drawer" id="mobileDrawer">
+      <div class="drawer-header">
+        <h3 style="font-size:20px; letter-spacing:0.12em;">NEER STERLING</h3>
+        <button onclick="closeAllOverlays()" style="font-size:24px;" aria-label="Close Menu">×</button>
+      </div>
+      <div class="drawer-body">
+        <ul class="mobile-nav-list">
+          <li><a href="#catalog" onclick="mobileNavTo('All')">New Arrivals <span>→</span></a></li>
+          <li><a href="#catalog" onclick="mobileNavTo('Earrings')">Earrings <span>→</span></a></li>
+          <li><a href="#catalog" onclick="mobileNavTo('Necklaces')">Necklaces <span>→</span></a></li>
+          <li><a href="#catalog" onclick="mobileNavTo('Rings')">Rings <span>→</span></a></li>
+          <li><a href="#catalog" onclick="mobileNavTo('Accessories')">Watches &amp; Chains <span>→</span></a></li>
+          <li><a href="#catalog" onclick="mobileNavTo('Spectacle Chains')">Spectacle Chains <span>→</span></a></li>
+          <li><a href="#catalog" onclick="mobileNavTo('Bhakti')">Bhakti Silver <span>→</span></a></li>
+          <li><a href="#catalog" onclick="mobileNavTo('Gifting')">Gifting <span>→</span></a></li>
+        </ul>
+        <div
+          style="margin-top:28px; padding-top:20px; border-top:1px solid var(--border-subtle); font-size:13px; color:var(--text-muted); line-height:1.6;">
+          <strong style="color:var(--text-primary); display:block; margin-bottom:4px;">Need Assistance?</strong>
+          support@neersterling.com<br />925 Hallmarked Sterling Silver
+        </div>
+      </div>
+    </aside>
+
+    <!-- Slide-out Cart Drawer -->
+    <aside class="cart-drawer" id="cartDrawer">
+      <div class="drawer-header">
+        <h3>Your Bag (<span id="drawerCartCount">0</span>)</h3>
+        <button onclick="closeAllOverlays()" style="font-size:24px;">×</button>
+      </div>
+      <div class="drawer-body" id="cartItemsContainer"></div>
+      <div class="drawer-footer">
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:16px; margin-bottom:14px;">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">₹0</span>
+        </div>
+        <button class="btn-primary" style="width:100%;"
+          onclick="showToast('Proceeding to secure Neer Sterling checkout...')">Proceed to Checkout</button>
+      </div>
+    </aside>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+      <div class="search-input-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="21" y2="21" />
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search 925 silver earrings, watches, rings..."
+          oninput="handleSearch(this.value)" />
+        <button onclick="closeAllOverlays()" style="font-size:26px;">×</button>
+      </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal" id="quickViewModal">
+      <div class="modal-media">
+        <img id="qvImg" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <button class="modal-close" onclick="closeAllOverlays()">×</button>
+        <span class="product-type" id="qvType"></span>
+        <h3 id="qvTitle"
+          style="font-family:var(--font-serif); font-size:28px; font-weight:600; line-height:1.2; margin:6px 0 14px;">
+        </h3>
+        <div id="qvPrice" style="font-size:20px; font-weight:700; margin-bottom:18px;"></div>
+        <p style="font-size:14px; color:var(--text-muted); line-height:1.65; margin-bottom:24px;">
+          Crafted in certified 925 sterling silver with artisan detailing. Arrives in a signature Neer Sterling keepsake
+          box with an authenticity certificate.
+        </p>
+        <button class="btn-primary" id="qvAddBtn">Add to Bag</button>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const PRODUCTS = [
+        { id: 1, title: "Elegant 925 Sterling Silver Nose Rings – Multiple Designs (A-276)", category: "Earrings", type: "Nose Rings", price: 950, compare: null, img1: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/WhatsApp-Image-2026-10-23-at-9.55.46-AM.webp?v=1796037165", img2: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/WhatsApp-Image-2026-10-23-at-10.13.06-AM-1200x1097.webp?v=1796037165", badge: "New" },
+        { id: 2, title: "Silver Long Chain Tassel Dangle Earrings – Minimal & Stylish (A-165)", category: "Earrings", type: "Earrings", price: 4950, compare: null, img1: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Silver-Long-Chain-Tassel-Dangle-Earrings-for-Women-_-Minimal-Stylish-2.webp?v=1795697389", img2: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Silver-Long-Chain-Tassel-Dangle-Earrings-for-Women-_-Minimal-Stylish-1.webp?v=1795697405", badge: "Bestseller" },
+        { id: 3, title: "925 Sterling Silver Pink Crystal Teardrop Drop Earrings (A-266)", category: "Earrings", type: "Earrings", price: 1650, compare: null, img1: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/WhatsApp-Image-2026-09-28-at-12.25.10-PM.jpg?v=1790668658", img2: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/WhatsApp-Image-2026-09-28-at-12.25.11-PM-1.jpg?v=1790668656", badge: "925 Silver" },
+        { id: 4, title: "Elegant Sterling Silver Pearl Drop Stud Earrings (A-249)", category: "Earrings", type: "Earrings", price: 2650, compare: null, img1: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/WhatsApp-Image-2026-08-24-at-11.24.53-AM.jpg?v=1790668648", img2: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/WhatsApp-Image-2026-08-24-at-11.24.54-AM-1.jpg?v=1790668648", badge: "Trending" },
+        { id: 5, title: "925 Sterling Silver Vintage Marcasite Bracelet Watch (A-273)", category: "Accessories", type: "Bracelet Watch", price: 15200, compare: null, img1: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/33a67ddf-91b9-47e2-83f8-f2ed0ea0578c.jpg?v=1791808689", img2: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/9448fd26-14ed-40db-a5fa-cc02775c2dcd.jpg?v=1791808690", badge: "Heirloom" },
+        { id: 6, title: "925 Sterling Silver Traditional Saree Key Chain (A-267)", category: "Accessories", type: "Saree Accessory", price: 16500, compare: null, img1: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/WhatsApp-Image-2026-09-29-at-3.37.35-PM.jpg?v=1791808687", img2: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/WhatsApp-Image-2026-09-29-at-3.09.39-PM.jpg?v=1791808688", badge: "Handcrafted" },
+        { id: 7, title: "925 Sterling Silver Floral Marcasite Bracelet Watch (A-270)", category: "Accessories", type: "Bracelet Watch", price: 14500, compare: null, img1: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/WhatsApp-Image-2026-09-29-at-3.36.57-PM-1.jpg?v=1791808688", img2: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/WhatsApp-Image-2026-09-29-at-3.36.57-PM-3.jpg?v=1791808687", badge: "Limited" },
+        { id: 8, title: "925 Sterling Silver Marcasite Floral Ring – Vintage Style (A-264)", category: "Rings", type: "Rings", price: 2250, compare: null, img1: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/WhatsApp-Image-2026-09-21-at-1.33.35-PM.jpg?v=1790668654", img2: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/WhatsApp-Image-2026-09-21-at-1.35.21-PM.jpg?v=1790668656", badge: "Bestseller" },
+        { id: 9, title: "925 Silver Adjustable Four Leaf Clover Oxidised Ring (A-263)", category: "Rings", type: "Rings", price: 1450, compare: null, img1: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/WhatsApp-Image-2026-09-21-at-12.51.45-PM.jpg?v=1790668655", img2: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/WhatsApp-Image-2026-09-21-at-12.52.22-PM.jpg?v=1790668654", badge: "Adjustable" },
+        { id: 10, title: "Silver Elegant Round Pearl Pendant Chain Necklace (A-114)", category: "Necklaces", type: "Necklaces", price: 4950, compare: null, img1: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Silver-Elegant-Round-Pearl-Pendant-Chain-Necklace-4.webp?v=1790668609", img2: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Silver-Elegant-Round-Pearl-Pendant-Chain-Necklace-1.webp?v=1790668609", badge: "925 Silver" },
+        { id: 11, title: "Silver Turquoise Beaded Necklace with Tribal Pendant (A-107)", category: "Necklaces", type: "Necklaces", price: 11900, compare: null, img1: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Silver-Turquoise-Beaded-Necklace-with-Tribal-Pendant-2.webp?v=1790668607", img2: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Silver-Turquoise-Beaded-Necklace-with-Tribal-Pendant.webp?v=1790668607", badge: "Artisan" },
+        { id: 12, title: "Silver Tribal Garnet Necklace and Earrings Set (A-73)", category: "Necklaces", type: "Necklace Set", price: 32600, compare: null, img1: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Silver-Tribal-Garnet-Necklace-and-Earrings-Set-3.webp?v=1790668603", img2: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Silver-Tribal-Garnet-Necklace-and-Earrings-Set-1.webp?v=1790668603", badge: "Luxe" },
+        { id: 13, title: "Scarlet Aura 925 Silver Spectacle Chain with Red Beads (A-8)", category: "Spectacle Chains", type: "Spectacle Chains", price: 20400, compare: null, img1: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Scarlet-Aura-925-Silver-Spectacle-Chain-with-Red-Beads-3.webp?v=1790668591", img2: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Scarlet-Aura-925-Silver-Spectacle-Chain-with-Red-Beads-2.webp?v=1790668592", badge: "Signature" },
+        { id: 14, title: "Silver Bow Charm 4-Piece Jewelry Set (A-99)", category: "Necklaces", type: "Jewelry Set", price: 14500, compare: null, img1: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Pure-Silver-Bow-Charm-4-Piece-Jewelry-Set-with-Necklace-Bracelet-Ring-Earrings-4.webp?v=1790668617", img2: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Pure-Silver-Bow-Charm-4-Piece-Jewelry-Set-with-Necklace-Bracelet-Ring-Earrings-1.webp?v=1790668617", badge: "4-Piece Set" },
+        { id: 15, title: "Ethnic Silver Gemstone Open Cuff Bangle/Bracelet (A-145)", category: "Accessories", type: "Bangles", price: 9990, compare: null, img1: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Ethnic-Silver-Gemstone-Open-Cuff-Bangle-Bracelet-for-Women-2_de6e0858-8e55-46b6-abfa-133e5499438f.webp?v=1790668632", img2: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Ethnic-Silver-Gemstone-Open-Cuff-Bangle-Bracelet-for-Women-2_de6e0858-8e55-46b6-abfa-133e5499438f.webp?v=1790668632", badge: "925 Silver" },
+        { id: 16, title: "Silver Devotional Diya for Pooja and Home Temple (A-113)", category: "Bhakti", type: "Bhakti Collection", price: 4950, compare: null, img1: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Silver-Devotional-Pooja-Diya-2.webp?v=1790668610", img2: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Silver-Devotional-Pooja-Diya.webp?v=1790668610", badge: "Sacred" },
+        { id: 17, title: "Premium Silver Pooja Fruit Thali (A-112)", category: "Bhakti", type: "Bhakti Collection", price: 16400, compare: null, img1: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Premium-Silver-Pooja-Fruit-Thali-2.webp?v=1790668640", img2: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Premium-Silver-Pooja-Fruit-Thali-1.webp?v=1790668640", badge: "Pure Silver" },
+        { id: 18, title: "Silver Plated Lotus Flower Pearl Necklace (A-303)", category: "Gifting", type: "Gifts & Plated", price: 1650, compare: 2000, img1: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Untitled-design-5-7.webp?v=1790668584", img2: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Untitled-design-6-7.webp?v=1790668583", badge: "Save 18%" },
+        { id: 19, title: "Silver Plated Single Pearl Dainty Necklace (A-304)", category: "Gifting", type: "Gifts & Plated", price: 2250, compare: 2700, img1: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Untitled-design-5-6_b5654dd4-65bc-4357-99ac-687b4a377cf5.webp?v=1790668583", img2: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Untitled-design-6-6_811bded1-4dd2-49b0-9572-5cec8cf8ea3b.webp?v=1790668582", badge: "Save 17%" },
+        { id: 20, title: "Vintage Pearl Beaded Eyeglass Silver Chain (A-111)", category: "Spectacle Chains", type: "Spectacle Chains", price: 2950, compare: null, img1: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Vintage-Pearl-Beaded-Eyeglass-Chain-3.webp?v=1790668633", img2: "https://cdn.shopify.com/s/files/1/0852/5846/9612/files/Vintage-Pearl-Beaded-Eyeglass-Chain-2.webp?v=1790668633", badge: "Bestseller" }
+      ];
+
+      let activeCategory = 'All';
+      let budgetRange = null;
+      let searchQuery = '';
+      let cart = [];
+      let wishlist = new Set();
+      let currentSlide = 0;
+
+      // Announcement rotation
+      const announcements = [
+        "COMPLIMENTARY INSURED SHIPPING ON ORDERS ABOVE ₹2,999 · CERTIFIED 925 STERLING SILVER",
+        "NEW ARRIVALS: VINTAGE MARCASITE BRACELET WATCHES & HERITAGE RINGS",
+        "GIFT-READY LUXURY PACKAGING WITH EVERY NEER STERLING ORDER"
+      ];
+      let annIdx = 0;
+      setInterval(() => {
+        const el = document.getElementById('announcementText');
+        el.style.opacity = 0;
+        setTimeout(() => {
+          annIdx = (annIdx + 1) % announcements.length;
+          el.textContent = announcements[annIdx];
+          el.style.opacity = 1;
+        }, 350);
+      }, 4500);
+
+      // Transparent -> Fixed Header on scroll
+      function syncHeaderLayout() {
+        const annBar = document.querySelector('.announcement-bar');
+        if (annBar) {
+          document.documentElement.style.setProperty('--ann-h', annBar.offsetHeight + 'px');
+        }
+        document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 25);
+      }
+      window.addEventListener('scroll', syncHeaderLayout);
+      window.addEventListener('resize', syncHeaderLayout);
+      syncHeaderLayout();
+
+      // Hero Slider
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.hero-dot');
+      function goToSlide(idx) {
+        slides[currentSlide].classList.remove('active');
+        dots[currentSlide].classList.remove('active');
+        currentSlide = idx;
+        slides[currentSlide].classList.add('active');
+        dots[currentSlide].classList.add('active');
+      }
+      setInterval(() => goToSlide((currentSlide + 1) % slides.length), 6500);
+
+      // Filter tabs
+      document.querySelectorAll('#filterTabs .filter-tab').forEach(btn => {
+        btn.addEventListener('click', () => applyCategory(btn.dataset.cat));
+      });
+
+      function applyCategory(cat) {
+        activeCategory = cat;
+        document.querySelectorAll('#filterTabs .filter-tab').forEach(b => {
+          b.classList.toggle('active', b.dataset.cat === cat);
+        });
+        renderProducts();
+      }
+
+      function jumpToCategory(cat) {
+        applyCategory(cat);
+        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      function applyBudget(min, max) {
+        budgetRange = [min, max];
+        document.getElementById('clearBudgetBtn').style.display = 'inline-block';
+        applyCategory('All');
+        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        showToast(`Filtered: ₹${min.toLocaleString('en-IN')} – ${max > 500000 ? 'Above' : '₹' + max.toLocaleString('en-IN')}`);
+      }
+
+      function clearBudget() {
+        budgetRange = null;
+        document.getElementById('clearBudgetBtn').style.display = 'none';
+        renderProducts();
+      }
+
+      function handleSearch(q) {
+        searchQuery = q.trim().toLowerCase();
+        renderProducts();
+      }
+
+      function renderProducts() {
+        const sort = document.getElementById('sortSelect').value;
+        let list = PRODUCTS.filter(p => {
+          const matchCat = activeCategory === 'All' || p.category === activeCategory;
+          const matchBudget = !budgetRange || (p.price >= budgetRange[0] && p.price <= budgetRange[1]);
+          const matchSearch = !searchQuery || p.title.toLowerCase().includes(searchQuery) || p.type.toLowerCase().includes(searchQuery);
+          return matchCat && matchBudget && matchSearch;
+        });
+
+        if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+        if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+
+        const grid = document.getElementById('productGrid');
+        if (list.length === 0) {
+          grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:48px 0; color:var(--text-muted);">No silver pieces match your current filter. <button onclick="clearBudget(); applyCategory('All'); searchQuery='';" style="text-decoration:underline; font-weight:700; margin-left:6px;">Reset Filters</button></div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map(p => {
+          const isWished = wishlist.has(p.id);
+          const isSale = Boolean(p.compare);
+          return `
+          <article class="product-card">
+            <div class="product-media">
+              <span class="product-badge ${isSale ? 'sale' : ''}">${p.badge}</span>
+              <button class="wishlist-btn ${isWished ? 'active' : ''}" onclick="toggleWishlist(${p.id})" aria-label="Wishlist">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <img class="primary-img" src="${p.img1}" alt="${p.title}" loading="lazy" />
+              <img class="hover-img" src="${p.img2}" alt="${p.title}" loading="lazy" />
+              <div class="quick-actions-bar">
+                <button onclick="openQuickView(${p.id})">Quick View</button>
+                <button onclick="addToCartById(${p.id})">+ Add to Bag</button>
+              </div>
+            </div>
+            <div class="product-type">${p.type}</div>
+            <h3 class="product-title" onclick="openQuickView(${p.id})">${p.title}</h3>
+            <div class="product-price-row">
+              <span>₹${p.price.toLocaleString('en-IN')}</span>
+              ${p.compare ? `<span class="price-compare">₹${p.compare.toLocaleString('en-IN')}</span>` : ''}
+            </div>
+          </article>
+        `;
+        }).join('');
+      }
+
+      function toggleWishlist(id) {
+        if (wishlist.has(id)) {
+          wishlist.delete(id);
+          showToast('Removed from Wishlist');
+        } else {
+          wishlist.add(id);
+          showToast('Saved to Wishlist');
+        }
+        document.getElementById('wishlistCount').textContent = wishlist.size;
+        renderProducts();
+      }
+
+      function addToCartById(id) {
+        const prod = PRODUCTS.find(p => p.id === id);
+        if (!prod) return;
+        const existing = cart.find(c => c.id === id);
+        if (existing) existing.qty += 1;
+        else cart.push({ ...prod, qty: 1 });
+        updateCartUI();
+        openCart();
+        showToast('Added to Bag');
+      }
+
+      function addLookToCart() {
+        [14, 4, 15].forEach(id => {
+          const prod = PRODUCTS.find(p => p.id === id);
+          const existing = cart.find(c => c.id === id);
+          if (existing) existing.qty += 1;
+          else cart.push({ ...prod, qty: 1 });
+        });
+        updateCartUI();
+        openCart();
+        showToast('Complete Silver Soirée Look Added');
+      }
+
+      function changeQty(id, delta) {
+        const item = cart.find(c => c.id === id);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+        updateCartUI();
+      }
+
+      function updateCartUI() {
+        const count = cart.reduce((s, i) => s + i.qty, 0);
+        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        document.getElementById('cartCount').textContent = count;
+        document.getElementById('drawerCartCount').textContent = count;
+        document.getElementById('cartSubtotal').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+
+        const container = document.getElementById('cartItemsContainer');
+        if (cart.length === 0) {
+          container.innerHTML = `<div style="text-align:center; padding:60px 0; color:var(--text-muted);">Your Neer Sterling bag is currently empty.</div>`;
+          return;
+        }
+        container.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.img1}" alt="${item.title}" />
+          <div style="flex:1;">
+            <div style="font-size:13.5px; font-weight:700; margin-bottom:4px;">${item.title}</div>
+            <div style="font-size:13px; color:var(--text-muted);">₹${item.price.toLocaleString('en-IN')}</div>
+            <div class="qty-box">
+              <button onclick="changeQty(${item.id}, -1)">−</button>
+              <span>${item.qty}</span>
+              <button onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      }
+
+      function openQuickView(id) {
+        const p = PRODUCTS.find(x => x.id === id);
+        if (!p) return;
+        document.getElementById('qvImg').src = p.img1;
+        document.getElementById('qvType').textContent = p.type;
+        document.getElementById('qvTitle').textContent = p.title;
+        document.getElementById('qvPrice').innerHTML = `₹${p.price.toLocaleString('en-IN')} ${p.compare ? `<span class="price-compare">₹${p.compare.toLocaleString('en-IN')}</span>` : ''}`;
+        document.getElementById('qvAddBtn').onclick = () => { closeAllOverlays(); addToCartById(p.id); };
+        document.getElementById('backdrop').classList.add('open');
+        document.getElementById('quickViewModal').classList.add('open');
+      }
+
+      function openCart() {
+        document.getElementById('backdrop').classList.add('open');
+        document.getElementById('cartDrawer').classList.add('open');
+      }
+
+      document.getElementById('openCartBtn').addEventListener('click', openCart);
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('backdrop').classList.add('open');
+        document.getElementById('mobileDrawer').classList.add('open');
+      });
+      function mobileNavTo(cat) {
+        closeAllOverlays();
+        applyCategory(cat);
+      }
+      document.getElementById('openSearchBtn').addEventListener('click', () => {
+        document.getElementById('backdrop').classList.add('open');
+        document.getElementById('searchOverlay').classList.add('open');
+        setTimeout(() => document.getElementById('searchInput').focus(), 200);
+      });
+
+      function closeAllOverlays() {
+        document.getElementById('backdrop').classList.remove('open');
+        document.getElementById('cartDrawer').classList.remove('open');
+        document.getElementById('mobileDrawer').classList.remove('open');
+        document.getElementById('searchOverlay').classList.remove('open');
+        document.getElementById('quickViewModal').classList.remove('open');
+      }
+
+      let toastTimer;
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+      }
+
+      document.querySelectorAll('.trust-item').forEach(item => {
+        item.addEventListener('pointerenter', () => item.classList.add('is-active'));
+        item.addEventListener('pointerleave', () => item.classList.remove('is-active'));
+        item.addEventListener('click', () => {
+          const wasActive = item.classList.contains('is-active');
+          document.querySelectorAll('.trust-item').forEach(el => el.classList.remove('is-active'));
+          if (!wasActive) item.classList.add('is-active');
+        });
+      });
+
+      renderProducts();
+      updateCartUI();
+    </script>
+</body>
+
+</html>
